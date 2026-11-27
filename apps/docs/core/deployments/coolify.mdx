@@ -18,7 +18,7 @@ The repository’s `compose.coolify.yml` deploys the pre-built Kaneo image using
 5. **Set environment variables** (pre-filled from the compose file):
    - `KANEO_CLIENT_URL` (required): your public URL, e.g. `https://kaneo.example.com` (no `:5173`).
    - `AUTH_SECRET` (auto-generated 64-character hex, editable).
-   - Set `DATABASE_URL` to Kaneo’s database on the shared PostgreSQL server, for example `postgresql://kaneo:URL_ENCODED_PASSWORD@db.example.com:5432/kaneo`. The database user needs permission to run Kaneo’s migrations.
+   - Set `DATABASE_URL` under **Production Environment Variables** and enable **Available at Runtime**. Use Kaneo’s database on the shared PostgreSQL server, for example `postgresql://kaneo:URL_ENCODED_PASSWORD@db.example.com:5432/kaneo`. The database user needs permission to run Kaneo’s migrations. You can leave **Available at Buildtime** off for this variable.
    - **Do not set `KANEO_API_URL`** to `localhost` or an internal address. Leave it unset; the container derives it from `KANEO_CLIENT_URL` (`https://kaneo.example.com/api`). The browser must reach the API over the same public domain, not a host-internal URL.
    - `KANEO_IMAGE_TAG` (optional): the Kaneo image version to deploy. It defaults to `latest`; set it to a release tag such as `2.28.3` to hold the deployment on a known version.
 6. If the database hostname is a Docker network alias, connect Kaneo to the same network as PostgreSQL. If moving an existing installation, restore its database on the shared server before switching over.

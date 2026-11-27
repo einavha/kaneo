@@ -22,7 +22,7 @@ services:
     environment:
       - KANEO_CLIENT_URL=${KANEO_CLIENT_URL:?}
       - AUTH_SECRET=${SERVICE_HEX_64_KANEO:?}
-      - DATABASE_URL=${DATABASE_URL:?Set DATABASE_URL to the shared PostgreSQL connection string}
+      - DATABASE_URL=${DATABASE_URL:-}
       # Optional: SMTP_*, SSO providers, GitHub integration, Sentry, Redis...
       # add them here or in the Coolify UI for the kaneo service.
     restart: unless-stopped
