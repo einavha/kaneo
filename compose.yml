@@ -1,12 +1,23 @@
 services:
   kaneo:
     image: ghcr.io/usekaneo/kaneo:latest
-    ports:
-      - "5173:5173"
+    expose:
+      - "5173"
+    networks:
+      - default
+      - coolify
+    volumes:
+      - type: bind
+        source: /data/coolify/ssl/coolify-ca.crt
+        target: /etc/ssl/certs/coolify-ca.crt
+        read_only: true
+        bind:
+          create_host_path: false
     env_file:
       - path: .env
         required: false
     environment:
+      KANEO_CLIENT_URL: https://kaneo.starschool.co.il
       # Coolify parses this file with separate build-time and runtime environments.
       DATABASE_URL: ${DATABASE_URL:-}
     restart: unless-stopped
@@ -22,3 +33,7 @@ services:
 #    image: valkey/valkey
 #    ports:
 #      - "6379:6379"
+
+networks:
+  coolify:
+    external: true
